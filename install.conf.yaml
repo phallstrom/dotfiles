@@ -17,7 +17,6 @@
     ~/.gemrc: ruby/gemrc
     ~/.irbrc: ruby/irbrc
     ~/.rspec: ruby/rspec
-    ~/.tmux.conf: other/tmux.conf
     ~/.rgignore: other/rgignore
     ~/.psqlrc: other/psqlrc
     ~/.Brewfile: other/Brewfile
