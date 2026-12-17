@@ -1,7 +1,7 @@
 # If we're in a git repository return the branch name, otherwise nothing.
 function ps1_git {
-  ref=$(git symbolic-ref HEAD 2> /dev/null) || return
-  echo " ${ref#refs/heads/} "
+  ref=$(git symbolic-ref --short HEAD 2> /dev/null || git rev-parse --short HEAD 2> /dev/null) || return
+  echo " $ref "
 }
 
 function ps1_ruby {
@@ -35,4 +35,5 @@ PS1=$PS1'\[\e[0m\]'                        # reset color
 PS1=$PS1' '                                # space color
 
 unset PROMPT_DIRTRIM
-PROMPT_COMMAND='echo -ne "\033]0;${PWD/$HOME/~}\007"'
+__set_title() { echo -ne "\033]0;${PWD/$HOME/~}\007"; }
+[[ $PROMPT_COMMAND == *__set_title* ]] || PROMPT_COMMAND="__set_title${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
