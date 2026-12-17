@@ -1,5 +1,5 @@
 function psg() {
-   ps auxwww | grep -i $1 | grep -v grep
+   ps auxwww | grep -i "$1" | grep -v grep
 } 
 
 function cdr {
@@ -18,8 +18,8 @@ alias lal='ls -la'
 alias rm='rm -i'
 alias mv='mv -i'
 alias cp='cp -i'
-alias bandw='gsed -r "s/\x1b\[([0-9]{1,2}(;[0-9]{1,2})*)?[m|K]//g"'
+alias bandw='gsed -r "s/\x1b\[([0-9]{1,2}(;[0-9]{1,2})*)?[mK]//g"'
 alias be='bundle exec'
-alias grep='grep --exclude=\*.svn\* --exclude=\*.git\* --exclude=\*.rsync_cache\* --exclude=*\.swp'
-alias serveup='ruby -run -e httpd . -p ${1:-9999}'
+alias grep='grep --exclude-dir=.git --exclude="*.swp"'
+serveup() { ruby -run -e httpd . -p "${1:-9999}"; }
 alias sumup='paste -sd+ - | bc'
