@@ -6,8 +6,6 @@
 - clean: ['~']
 
 - link:
-    ~/.bash_completion: bash/bash_completion
-    ~/.bash_completion.d: bash/bash_completion.d
     ~/.bash.d: bash/bash.d
     ~/.bash_profile: bash/bash_profile
     ~/.bashrc: bash/bashrc
