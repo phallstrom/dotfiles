@@ -2,43 +2,39 @@
 	name = Philip Hallstrom
 	email = philip@pjkh.com
 [core]
-  excludesfile = ~/.gitignore
-  trustctime = false
+	excludesfile = ~/.gitignore
 	attributesfile = ~/.gitattributes
-  pager = less -R
 [alias]
-  co = checkout
-  st = status
-  ci = commit
-  br = branch
-  retcon = commit --amend
-  rc = commit --amend --no-edit
-  changelog = log --no-merges --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
-  lc = show --summary --format='Commit: %H%nAuthor: %an%n%n%s%n%n%b'
-  undo-last = reset HEAD~
-  dnom = diff --name-only master...
-[color]
-  status = auto
-  branch = auto
-  diff = auto
+	co = checkout
+	st = status
+	ci = commit
+	br = branch
+	retcon = commit --amend
+	rc = commit --amend --no-edit
+	changelog = log --no-merges --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	lc = show --summary --format='Commit: %H%nAuthor: %an%n%n%s%n%n%b'
+	undo-last = reset HEAD~
+	dnom = diff --name-only master...
 [push]
 	default = current
 [pull]
-  default = matching
-[branch]
-  autosetuprebase = always
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-  process = git-lfs filter-process
-  required = true
-[include]
-  path = ~/.gitconfig_local
+	rebase = true
+[fetch]
+	prune = true
+[rebase]
+	autosquash = true
+	autoStash = true
+	updateRefs = true
+[rerere]
+	enabled = true
 [diff]
 	noprefix = true
-[remote "origin"]
-  prune = true
-[rebase]
-  autosquash = true
+	algorithm = histogram
+[merge]
+	conflictStyle = zdiff3
+[branch]
+	sort = -committerdate
 [init]
 	defaultBranch = main
+[include]
+	path = ~/.gitconfig_local
