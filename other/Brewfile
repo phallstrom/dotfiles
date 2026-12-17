@@ -1,5 +1,4 @@
 tap "1password/tap"
-tap "joschi/dive"
 tap "ynqa/tap"
 
 cask "1password"
@@ -8,11 +7,9 @@ cask "alfred"
 cask "appzapper"
 cask "brave-browser"
 cask "dash"
-cask "docker"
-cask "dropbox"
+cask "docker-desktop"
 cask "fork"
 cask "iterm2@beta"
-cask "jordanbaird-ice"
 cask "piezo"
 cask "signal"
 cask "the-unarchiver"
@@ -31,7 +28,7 @@ brew "cmake"
 brew "colordiff"
 brew "coreutils"
 brew "csvkit"
-brew "joschi/dive"
+brew "dive"
 brew "fzf"
 brew "gawk"
 brew "gh"
@@ -50,13 +47,14 @@ brew "mmv"
 brew "mtr"
 brew "nmap"
 brew "pgformatter"
+brew "python-setuptools" # needed to build YouCompleteMe's watchdog module
+brew "python@3.15"       # vim loads this at runtime (YouCompleteMe) but doesn't depend on it
 brew "rbenv"
 brew "rbenv-aliases"
 brew "rbenv-default-gems"
 brew "ripgrep"
 brew "ruby-build"
 brew "tmux"
-brew "trash", link: true
 brew "vim"
 brew "wget"
 brew "xz"
@@ -66,8 +64,5 @@ brew "yq"
 mas "Amphetamine", id: 937984704
 mas "DaisyDisk", id: 411643860
 mas "GIPHY CAPTURE", id: 668208984
-mas "Magnet", id: 441258766
-mas "Pixelmator", id: 407963104
 mas "Pixelmator Pro", id: 1289583905
-mas "Slack", id: 803453959
 # mas "Xcode", id: 497799835
