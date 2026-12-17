@@ -28,6 +28,7 @@
 
 - create:
   - ~/Library/Sounds
+  - ~/.vimswap
 
 - shell:
   - [cp -f other/FunkClassic.aiff ~/Library/Sounds/FunkClassic.aiff, "Installing pre-Big Sur Funk.aiff"]

@@ -38,19 +38,32 @@ Plug 'Julian/vim-textobj-variable-segment'    " A text object to turn foo_bar_ba
 Plug 'fatih/vim-go', { 'for': ['go'], 'do': ':GoUpdateBinaries' }        " Go language support
 Plug 'phallstrom/vim-sailfish'
 Plug 'psliwka/vim-dirtytalk', { 'do': ':DirtytalkUpdate' } " spellcheck dictionary for programmers
-Plug 'valloric/youcompleteme', { 'do': './install.py --all' } " a code-completion engine for vim
+Plug 'valloric/youcompleteme', { 'do': './install.py --go-completer --ts-completer' } " a code-completion engine for vim
 Plug 'rishi-opensource/vim-claude-code'       " https://github.com/rishi-opensource/vim-claude-code
 
 call plug#end()
+
+" One group for all autocmds below, cleared first so re-sourcing this file doesn't duplicate them.
+augroup vimrc
+  autocmd!
+augroup END
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 set t_Co=256
 
-set nocompatible      " We're running Vim, not Vi!
 set synmaxcol=500     " don't try to highlight long lines
-compiler ruby         " Enable compiler support for ruby
+autocmd vimrc FileType ruby compiler ruby " Enable compiler support for ruby
 
-filetype plugin on
+" Custom spelling highlights, reapplied whenever the color scheme changes.
+function! s:SpellHighlights() abort
+  hi clear SpellBad
+  hi SpellBad term=reverse ctermfg=0 ctermbg=1 guifg=#1B2B34 guibg=#EC5f67
+  hi clear SpellCap
+  hi SpellCap term=reverse cterm=undercurl ctermfg=0 ctermbg=12 gui=undercurl guisp=#6699CC
+  hi clear SpellRare
+  hi SpellRare term=reverse cterm=undercurl ctermfg=0 ctermbg=13 gui=undercurl guisp=#C594C5
+endfunction
+autocmd vimrc ColorScheme * call s:SpellHighlights()
 
 if filereadable(expand("~/.iterm-light"))
   set background=light
@@ -70,12 +83,11 @@ set nrformats=
 set directory^=$HOME/.vimswap// " Put xxx.swp files in a central spot
 set backupdir^=$HOME/.vimswap// " Put xxx~ files in a central spot
 
-au FocusLost * :wa
+autocmd vimrc FocusLost * silent! wa
 
 set ignorecase
 set smartcase
 set scrolloff=2
-set ttyfast
 set hidden
 set wildmenu
 set wildmode=list:longest
@@ -88,7 +100,7 @@ nnoremap <leader>nt :NERDTreeToggle<enter>
 set wildignore+=*.swp,*.DS_Store
 let NERDTreeRespectWildIgnore=1
 
-source $VIMRUNTIME/macros/matchit.vim
+packadd! matchit
 
 " fzf
 nnoremap <silent> <C-p> :Files<CR>
@@ -119,7 +131,8 @@ set nofixeol
 
 set formatoptions+=j " Delete comment character when joining commented lines
 
-au BufReadPost * if line("'\"") > 0 && line("'\"") <= line("$") |
+" Jump to the last cursor position, except in git commit/rebase messages.
+autocmd vimrc BufReadPost * if &ft !~# 'commit\|rebase' && line("'\"") > 0 && line("'\"") <= line("$") |
     \ exe "normal g'\"" | endif
 
 let g:omni_sql_no_default_maps = 1 " disable SQL autocompletion entirely
@@ -152,20 +165,12 @@ let g:airline_powerline_fonts = 1               " use powerline font
 let g:airline#extensions#wordcount#enabled = 0  " disable word counting
 let g:airline#extensions#whitespace#enabled = 0 " disable detection of whitespace errors
 
-let g:jsx_ext_required = 0 " JSX syntax in .js files
-
 " open file splits in vsplit by default
 :nnoremap <C-W>f :vertical wincmd f<CR>
 
-" https://github.com/posva/vim-vue#how-can-i-use-existing-configurationplugins-in-vue-files
-" autocmd BufRead,BufNewFile *.vue setlocal filetype=vue.html.javascript.css
-
 " open NERDTree automatically when vim starts up on opening a directory
-autocmd StdinReadPre * let s:std_in=1
-autocmd VimEnter * if argc() == 1 && isdirectory(argv()[0]) && !exists("s:std_in") | exe 'NERDTree' argv()[0] | wincmd p | ene | endif
-
-" https://github.com/slim-template/vim-slim/issues/38#issuecomment-23760100
-autocmd BufNewFile,BufRead *.slim setlocal filetype=slim
+autocmd vimrc StdinReadPre * let s:std_in=1
+autocmd vimrc VimEnter * if argc() == 1 && isdirectory(argv()[0]) && !exists("s:std_in") | exe 'NERDTree' argv()[0] | wincmd p | ene | endif
 
 let NERDTreeShowHidden=1 " Always show dot files
 
@@ -177,12 +182,12 @@ let g:better_whitespace_enabled=1
 let g:strip_whitespace_confirm=0
 let g:strip_only_modified_lines=0
 let g:strip_whitelines_at_eof=1
-autocmd FileType ruby,markdown,text,sql EnableStripWhitespaceOnSave
+autocmd vimrc FileType ruby,markdown,text,sql EnableStripWhitespaceOnSave
 
 set confirm " make projectionist/vim-rails alt file creation a thing
 
-autocmd BufRead,BufNewFile *.erb set filetype=eruby.html
-autocmd BufRead,BufNewFile *.env.* set filetype=sh
+autocmd vimrc BufRead,BufNewFile *.erb set filetype=eruby.html
+autocmd vimrc BufRead,BufNewFile *.env.* set filetype=sh
 
 " https://vimawesome.com/plugin/localvimrc
 let g:localvimrc_name=[ ".vimrc_local" ] " Set filename to look for.
@@ -196,16 +201,18 @@ let g:go_highlight_extra_types = 1
 let g:go_highlight_operators = 1
 
 augroup go
-  " autocmd FileType go map :A :GoAlternate
-  autocmd FileType go nmap gf :YcmCompleter GoTo<CR>
+  autocmd!
+  autocmd FileType go nnoremap <buffer> gf :YcmCompleter GoTo<CR>
 augroup END
 
 augroup markdown
+  autocmd!
   autocmd FileType markdown setlocal spell
 augroup END
 
 augroup typescriptreact
-  autocmd FileType typescriptreact nmap f :YcmCompleter FixIt<CR>
+  autocmd!
+  autocmd FileType typescriptreact nnoremap <buffer> f :YcmCompleter FixIt<CR>
 augroup END
 
 let g:ycm_autoclose_preview_window_after_insertion = 1
@@ -214,18 +221,6 @@ let g:ycm_autoclose_preview_window_after_completion = 1
 " https://github.com/psliwka/vim-dirtytalk
 set spelllang=en,programming
 
-hi clear SpellBad
-hi SpellBad term=reverse ctermfg=0 ctermbg=1 guifg=#1B2B34 guibg=#EC5f67
-hi clear SpellCap
-hi SpellCap term=reverse cterm=undercurl ctermfg=0 ctermbg=12 gui=undercurl guisp=#6699CC
-hi clear SpellRare
-hi SpellRare term=reverse cterm=undercurl ctermfg=0 ctermbg=13 gui=undercurl guisp=#C594C5
-
-" autocmd BufRead,BufNewFile *.rb set foldmethod=syntax foldlevel=1
-" autocmd BufRead,BufNewFile *_spec.rb set foldmethod=syntax foldlevel=2
-
 let g:claude_code_map_extended_prefix = '<Leader>C'
 let g:claude_code_map_continue = '<Leader>CC'
 let g:claude_code_map_verbose = '<Leader>CV'
-
-
