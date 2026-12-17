@@ -1,14 +1,11 @@
 *.swo
 *.swp
 .DS_Store
-.DS_Store\?
 .netrwhist
-Icon\?
+Icon[]
 Thumbs.db
-doc/tags
-gemsurance_report.html
 .sailfish
 .vimrc_local
-tags
+/tags
 
 **/.claude/settings.local.json
