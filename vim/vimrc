@@ -1,58 +1,114 @@
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-let g:plug_shallow = 0 " disable shallow cloning
+" ==============================================================================
+" Plugins (vim-plug)
+" ==============================================================================
+
+let g:plug_shallow = 0 " full clones, not shallow
 
 call plug#begin()
 
-Plug 'airblade/vim-gitgutter'                 " shows a git diff in the gutter
-Plug 'godlygeek/tabular'                      " text filtering and alignment
-Plug 'janko-m/vim-test'                       " test runner
-Plug 'scrooloose/nerdtree'                    " tree explorer
-Plug 'tpope/vim-commentary'                   " comment stuff out
-Plug 'tpope/vim-endwise'                      " wisely add 'end' in ruby, endfunction/endif/more in vim script, etc
-Plug 'tpope/vim-fugitive'                     " git wrapper
-Plug 'tpope/vim-rhubarb'                      " github extension for fugitive.vim
-Plug 'tpope/vim-rails', { 'for': ['ruby', 'eruby'] }   " ruby on rails power tools
-Plug 'vim-ruby/vim-ruby', { 'for': ['ruby', 'eruby'] } " vim/ruby configuration
-Plug 'tpope/vim-projectionist'                " project configuration (file jumping)
-Plug 'kana/vim-textobj-user'                  " create your own text objects
-Plug 'nelstrom/vim-textobj-rubyblock'         " custom text object for selecting ruby blocks
-Plug 'tpope/vim-surround'                     " quoting/parenthesizing made simple
+" Git
+Plug 'airblade/vim-gitgutter'                 " git diff markers in the sign column
+Plug 'rbong/vim-flog'                         " git branch graph, built on fugitive
+Plug 'tpope/vim-fugitive'                     " git commands inside vim
+Plug 'tpope/vim-rhubarb'                      " GitHub support for fugitive (:GBrowse)
+
+" Files, search, navigation
+Plug 'junegunn/fzf'                           " fuzzy finder
+Plug 'junegunn/fzf.vim'                       " fzf commands (:Files, :Rg, :Buffers, ...)
+Plug 'scrooloose/nerdtree'                    " file tree
+Plug 'tpope/vim-projectionist'                " jump between related files (:A)
+Plug 'tpope/vim-unimpaired'                   " paired [ and ] mappings
+
+" Editing
+Plug 'godlygeek/tabular'                      " align text (:Tabularize)
+Plug 'ntpeters/vim-better-whitespace'         " highlight and strip trailing whitespace
+Plug 'tpope/vim-abolish'                      " case-aware substitute and coercion (:S, crs, crc)
+Plug 'tpope/vim-commentary'                   " toggle comments
+Plug 'tpope/vim-endwise'                      " auto-add `end`, `endif`, etc.
+Plug 'tpope/vim-surround'                     " change surrounding quotes, brackets, tags
+
+" Text objects
+Plug 'Julian/vim-textobj-variable-segment'    " iv/av: one segment of foo_bar or fooBar
+Plug 'kana/vim-textobj-user'                  " framework for custom text objects
+Plug 'nelstrom/vim-textobj-rubyblock'         " ir/ar: Ruby blocks
+
+" Languages
+Plug 'fatih/vim-go', { 'for': ['go'], 'do': ':GoUpdateBinaries' }
+Plug 'mechatroner/rainbow_csv'                " color CSV/TSV columns
+Plug 'mzlogin/vim-markdown-toc', { 'for': ['markdown'] } " Markdown table of contents
+Plug 'pangloss/vim-javascript', { 'for': ['javascript'] }
+Plug 'posva/vim-vue', { 'for': ['vue'] }
+Plug 'slim-template/vim-slim'
+Plug 'tpope/vim-rails', { 'for': ['ruby', 'eruby'] }
+Plug 'vim-ruby/vim-ruby', { 'for': ['ruby', 'eruby'] }
+
+" Completion, linting, spelling
+Plug 'dense-analysis/ale'                     " async linting (off by default, see below)
+Plug 'psliwka/vim-dirtytalk', { 'do': ':DirtytalkUpdate' } " programmer spelling word list
+Plug 'valloric/youcompleteme', { 'do': './install.py --go-completer --ts-completer' }
+
+" Appearance
 Plug 'danielwe/base16-vim'                    " color schemes
-Plug 'dense-analysis/ale'                     " asynchronous lint engine
-Plug 'editorconfig/editorconfig-vim'          " editorConfig plugin
-Plug 'vim-airline/vim-airline'                " status/tabline
-Plug 'vim-airline/vim-airline-themes'         " status/tabline themes
-Plug 'pangloss/vim-javascript', { 'for': ['javascript'] }                " Javascript syntax
-Plug 'posva/vim-vue', { 'for': ['vue'] }      " Vue.js syntax
-Plug 'junegunn/fzf'                           " A command-line fuzzy finder written in Go
-Plug 'junegunn/fzf.vim'
-Plug 'tpope/vim-unimpaired'                   " pairs of handy bracket mappings
-Plug 'tpope/vim-abolish'                      " easily search for, substitute, and abbreviate multiple variants of a word
-Plug 'mechatroner/rainbow_csv'                " highlighting columns in csv/tsv files
-Plug 'slim-template/vim-slim'                 " slim syntax highlighting for vim
-Plug 'rbong/vim-flog'                         " git branch viewer that integrates with fugitive
-Plug 'ntpeters/vim-better-whitespace'         " highlight trailing whitespace
-Plug 'embear/vim-localvimrc'                  " searches for local vimrc files in the file system tree
-Plug 'mzlogin/vim-markdown-toc', { 'for': ['markdown'] } " generate table of contents for Markdown files
-Plug 'Julian/vim-textobj-variable-segment'    " A text object to turn foo_bar_baz into foo_baz *and* quuxSpamEggs into quuxEggs 
-Plug 'fatih/vim-go', { 'for': ['go'], 'do': ':GoUpdateBinaries' }        " Go language support
-Plug 'phallstrom/vim-sailfish'
-Plug 'psliwka/vim-dirtytalk', { 'do': ':DirtytalkUpdate' } " spellcheck dictionary for programmers
-Plug 'valloric/youcompleteme', { 'do': './install.py --go-completer --ts-completer' } " a code-completion engine for vim
-Plug 'rishi-opensource/vim-claude-code'       " https://github.com/rishi-opensource/vim-claude-code
+Plug 'vim-airline/vim-airline'                " status/tab line
+Plug 'vim-airline/vim-airline-themes'
 
-call plug#end()
+" Tools
+Plug 'editorconfig/editorconfig-vim'          " honor .editorconfig files
+Plug 'embear/vim-localvimrc'                  " load per-project .vimrc_local files
+Plug 'janko-m/vim-test'                       " run tests from vim
+Plug 'phallstrom/vim-sailfish'                " Jira helper (config in ~/.sailfish)
+Plug 'rishi-opensource/vim-claude-code'       " Claude Code integration
 
-" One group for all autocmds below, cleared first so re-sourcing this file doesn't duplicate them.
+call plug#end() " also turns on filetype detection, plugins, indent and syntax
+
+packadd! matchit " % jumps between matching keywords (if/end, tags)
+
+" One group for every autocmd in this file, cleared first so re-sourcing doesn't duplicate them.
 augroup vimrc
   autocmd!
 augroup END
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-set t_Co=256
+" ==============================================================================
+" Settings
+" ==============================================================================
 
-set synmaxcol=500     " don't try to highlight long lines
-autocmd vimrc FileType ruby compiler ruby " Enable compiler support for ruby
+" Display
+set t_Co=256                             " terminal supports 256 colors
+set mouse=a                              " mouse works in all modes
+set nowrap                               " don't wrap long lines
+set scrolloff=2                          " keep 2 lines visible above/below the cursor
+set synmaxcol=500                        " stop syntax highlighting after column 500
+set laststatus=2                         " always show the status line (airline)
+set noshowmode                           " airline already shows the mode
+set updatetime=250                       " faster CursorHold, so gitgutter updates quickly
+
+" Editing
+set autoindent                           " new lines keep the current line's indent
+set backspace=2                          " backspace over indent, line breaks and insert start
+set expandtab                            " insert spaces instead of tabs
+set tabstop=2 shiftwidth=2 softtabstop=2 " 2-space indents
+set formatoptions+=j                     " drop comment leaders when joining lines
+set nofixeol                             " don't add a final newline the file didn't have
+set nrformats=                           " <C-a>/<C-x> treat every number as decimal
+set spelllang=en,programming             " programming = vim-dirtytalk word list
+
+" Search and command-line completion
+set ignorecase                           " case-insensitive search...
+set smartcase                            " ...unless the search has a capital letter
+set wildmenu                             " menu for command-line <Tab> completion
+set wildmode=list:longest                " <Tab> lists matches and completes the common prefix
+set wildignore+=*.swp,*.DS_Store         " skip these in completion (and NERDTree)
+
+" Buffers and files
+set hidden                               " allow switching away from modified buffers
+set autoread                             " reload files changed outside vim (if unchanged inside)
+set confirm                              " ask instead of failing, e.g. to create a missing alternate file
+set directory^=$HOME/.vimswap//          " swap files in one place
+set backupdir^=$HOME/.vimswap//          " backup files in one place
+
+" ==============================================================================
+" Colors
+" ==============================================================================
 
 " Custom spelling highlights, reapplied whenever the color scheme changes.
 function! s:SpellHighlights() abort
@@ -65,162 +121,142 @@ function! s:SpellHighlights() abort
 endfunction
 autocmd vimrc ColorScheme * call s:SpellHighlights()
 
+" Match iTerm2's light/dark mode (toggled by ~/bin/itp).
 if filereadable(expand("~/.iterm-light"))
-  set background=light
+  set background=light " tell vim the terminal is light
   colorscheme base16-one-light
 else
-  set background=dark
+  set background=dark  " tell vim the terminal is dark
   colorscheme base16-oceanicnext
 endif
 
-set backspace=2
-set expandtab
-set tabstop=2 shiftwidth=2 softtabstop=2
-set autoindent
-set nowrap
-set nrformats=
+" ALE problems shown inverted instead of the scheme's colors.
+highlight ALEError ctermbg=none cterm=inverse
+highlight ALEWarning ctermbg=none cterm=inverse
 
-set directory^=$HOME/.vimswap// " Put xxx.swp files in a central spot
-set backupdir^=$HOME/.vimswap// " Put xxx~ files in a central spot
+" ==============================================================================
+" Mappings
+" ==============================================================================
 
-autocmd vimrc FocusLost * silent! wa
-
-set ignorecase
-set smartcase
-set scrolloff=2
-set hidden
-set wildmenu
-set wildmode=list:longest
-
-" When a file has been detected to have been changed outside of Vim and it has
-" not been changed inside of Vim, automatically read it again.
-set autoread
-
-nnoremap <leader>nt :NERDTreeToggle<enter>
-set wildignore+=*.swp,*.DS_Store
-let NERDTreeRespectWildIgnore=1
-
-packadd! matchit
-
-" fzf
+" Files and search
 nnoremap <silent> <C-p> :Files<CR>
 nnoremap <silent> <Leader>b :Buffers<CR>
 nnoremap <silent> <Leader>rg :Rg <C-R><C-W><CR>
 nnoremap <silent> <Leader>tag :Tags <C-R><C-W><CR>
-let g:fzf_tags_command = 'ripper-tags -R --exclude=vendor'
+nnoremap <leader>nt :NERDTreeToggle<enter>
 
-" https://github.com/tpope/vim-commentary/commit/4dcfc318e0b02fdbb0c2d9ff77cf3562b46eea25
-xmap \\  <Plug>Commentary
-nmap \\  <Plug>Commentary
-
-set updatetime=250
-
-" https://github.com/janko/vim-test
+" Tests (vim-test)
 nmap <silent> <leader>s :TestNearest<CR>
 nmap <silent> <leader>t :TestFile<CR>
 nmap <silent> <leader>T :TestSuite<CR>
-let test#strategy = 'vimterminal' " Runs test commands with term_start() in a split window.
-let test#go#gotest#executable = '$HOME/go/bin/gotestsum -f testdox --'
 
-set mouse=a
+" System clipboard: copy file / copy selection / paste
 noremap <Leader>c :%y*<CR>
 vnoremap <Leader>c "*y
 noremap <Leader>v "*p
 
-set nofixeol
+" Toggle comments with \\
+" https://github.com/tpope/vim-commentary/commit/4dcfc318e0b02fdbb0c2d9ff77cf3562b46eea25
+xmap \\  <Plug>Commentary
+nmap \\  <Plug>Commentary
 
-set formatoptions+=j " Delete comment character when joining commented lines
+" <C-w>f opens the file under the cursor in a vertical split
+nnoremap <C-W>f :vertical wincmd f<CR>
 
-" Jump to the last cursor position, except in git commit/rebase messages.
-autocmd vimrc BufReadPost * if &ft !~# 'commit\|rebase' && line("'\"") > 0 && line("'\"") <= line("$") |
-    \ exe "normal g'\"" | endif
+" ==============================================================================
+" Plugin settings
+" ==============================================================================
 
-let g:omni_sql_no_default_maps = 1 " disable SQL autocompletion entirely
+" airline
+let g:airline_theme = 'base16'
+let g:airline_powerline_fonts = 1
+let g:airline#extensions#whitespace#enabled = 0 " better-whitespace handles this
+let g:airline#extensions#wordcount#enabled = 0
 
-" To ensure that EditorConfig plugin works well with Tim Pope's fugitive
-let g:EditorConfig_exclude_patterns = ['fugitive://.*']
-
-" ALE - Asynchronous Lint Engine
-let g:ale_enabled = 0              " disable ALE by default. Enable it locally.
-let g:ale_lint_on_enter = 0        " no checks on open
-let g:ale_lint_on_save = 1         " check on save
-let g:ale_lint_on_text_changed = 1 " check on text change
-let g:ale_lint_delay = 300         " millisecond delay before checking
-highlight ALEError ctermbg=none cterm=inverse
-highlight ALEWarning ctermbg=none cterm=inverse
-
+" ALE: off by default (enable per project); when on, lint on save and while typing
+let g:ale_enabled = 0
+let g:ale_lint_delay = 300 " ms
+let g:ale_lint_on_enter = 0
+let g:ale_lint_on_save = 1
+let g:ale_lint_on_text_changed = 1
+let g:ale_fixers = {
+\   'ruby': ['rubocop', 'standardrb']
+\}
 let g:ale_linters = {
 \   'ruby': ['brakeman', 'debride', 'reek', 'rubocop', 'ruby', 'solargraph', 'sorbet', 'standardrb']
 \}
 
-let g:ale_fixers = {
-\   'ruby': ['rubocop', 'standardrb']
-\}
+" better-whitespace: highlight everywhere, strip on save for some filetypes (see Autocommands)
+" https://vimawesome.com/plugin/better-whitespace
+let g:better_whitespace_enabled = 1
+let g:strip_only_modified_lines = 0
+let g:strip_whitelines_at_eof = 1
+let g:strip_whitespace_confirm = 0
 
-" Airline
-let g:airline_theme = 'base16'                  " theme
-set laststatus=2                                " always show airline
-set noshowmode                                  " hide default mode indicator
-let g:airline_powerline_fonts = 1               " use powerline font
-let g:airline#extensions#wordcount#enabled = 0  " disable word counting
-let g:airline#extensions#whitespace#enabled = 0 " disable detection of whitespace errors
+" claude-code: keep its extra mappings under <Leader>C
+let g:claude_code_map_continue = '<Leader>CC'
+let g:claude_code_map_extended_prefix = '<Leader>C'
+let g:claude_code_map_verbose = '<Leader>CV'
 
-" open file splits in vsplit by default
-:nnoremap <C-W>f :vertical wincmd f<CR>
+" editorconfig: leave fugitive buffers alone
+let g:EditorConfig_exclude_patterns = ['fugitive://.*']
 
-" open NERDTree automatically when vim starts up on opening a directory
-autocmd vimrc StdinReadPre * let s:std_in=1
-autocmd vimrc VimEnter * if argc() == 1 && isdirectory(argv()[0]) && !exists("s:std_in") | exe 'NERDTree' argv()[0] | wincmd p | ene | endif
+" fzf: build tags with ripper-tags
+let g:fzf_tags_command = 'ripper-tags -R --exclude=vendor'
 
-let NERDTreeShowHidden=1 " Always show dot files
+" localvimrc: per-project .vimrc_local, remembering each load/skip decision
+let g:localvimrc_name = [ ".vimrc_local" ]
+let g:localvimrc_persistent = 2
 
+" NERDTree
+let g:NERDTreeRespectWildIgnore = 1
+let g:NERDTreeShowHidden = 1
+
+" SQL (built-in): no omni-completion mappings
+let g:omni_sql_no_default_maps = 1
+
+" vim-go: extra syntax highlighting
+let g:go_highlight_extra_types = 1
+let g:go_highlight_fields = 1
+let g:go_highlight_function_calls = 1
+let g:go_highlight_functions = 1
+let g:go_highlight_operators = 1
+
+" vim-ruby: indent continuation lines relative to the variable
 " https://github.com/vim-ruby/vim-ruby/blob/1c70532339889b7794a52b956f389b4f9ab9b3eb/doc/ft-ruby-indent.txt#L101
 let g:ruby_indent_assignment_style = 'variable'
 
-" https://vimawesome.com/plugin/better-whitespace
-let g:better_whitespace_enabled=1
-let g:strip_whitespace_confirm=0
-let g:strip_only_modified_lines=0
-let g:strip_whitelines_at_eof=1
-autocmd vimrc FileType ruby,markdown,text,sql EnableStripWhitespaceOnSave
+" vim-test: run in a vim terminal split; Go tests through gotestsum
+" https://github.com/janko/vim-test
+let test#strategy = 'vimterminal'
+let test#go#gotest#executable = '$HOME/go/bin/gotestsum -f testdox --'
 
-set confirm " make projectionist/vim-rails alt file creation a thing
+" YouCompleteMe: close the preview window once done
+let g:ycm_autoclose_preview_window_after_completion = 1
+let g:ycm_autoclose_preview_window_after_insertion = 1
 
+" ==============================================================================
+" Autocommands
+" ==============================================================================
+
+" Save all files when vim loses focus
+autocmd vimrc FocusLost * silent! wa
+
+" Reopen files at the last cursor position, except git commit/rebase messages
+autocmd vimrc BufReadPost * if &ft !~# 'commit\|rebase' && line("'\"") > 0 && line("'\"") <= line("$") |
+    \ exe "normal g'\"" | endif
+
+" Open NERDTree when vim is started on a directory
+autocmd vimrc StdinReadPre * let s:std_in=1
+autocmd vimrc VimEnter * if argc() == 1 && isdirectory(argv()[0]) && !exists("s:std_in") | exe 'NERDTree' argv()[0] | wincmd p | ene | endif
+
+" Filetype detection: .erb files are Ruby-in-HTML; .env.* files are shell
 autocmd vimrc BufRead,BufNewFile *.erb set filetype=eruby.html
 autocmd vimrc BufRead,BufNewFile *.env.* set filetype=sh
 
-" https://vimawesome.com/plugin/localvimrc
-let g:localvimrc_name=[ ".vimrc_local" ] " Set filename to look for.
-let g:localvimrc_persistent=2            " Store and restore all decisions about loading localvimrc files.
-
-" Go syntax highlighting
-let g:go_highlight_fields = 1
-let g:go_highlight_functions = 1
-let g:go_highlight_function_calls = 1
-let g:go_highlight_extra_types = 1
-let g:go_highlight_operators = 1
-
-augroup go
-  autocmd!
-  autocmd FileType go nnoremap <buffer> gf :YcmCompleter GoTo<CR>
-augroup END
-
-augroup markdown
-  autocmd!
-  autocmd FileType markdown setlocal spell
-augroup END
-
-augroup typescriptreact
-  autocmd!
-  autocmd FileType typescriptreact nnoremap <buffer> f :YcmCompleter FixIt<CR>
-augroup END
-
-let g:ycm_autoclose_preview_window_after_insertion = 1
-let g:ycm_autoclose_preview_window_after_completion = 1
-
-" https://github.com/psliwka/vim-dirtytalk
-set spelllang=en,programming
-
-let g:claude_code_map_extended_prefix = '<Leader>C'
-let g:claude_code_map_continue = '<Leader>CC'
-let g:claude_code_map_verbose = '<Leader>CV'
+" Per filetype
+autocmd vimrc FileType ruby compiler ruby
+autocmd vimrc FileType ruby,markdown,text,sql EnableStripWhitespaceOnSave
+autocmd vimrc FileType markdown setlocal spell
+autocmd vimrc FileType go nnoremap <buffer> gf :YcmCompleter GoTo<CR>
+autocmd vimrc FileType typescriptreact nnoremap <buffer> f :YcmCompleter FixIt<CR>
