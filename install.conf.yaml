@@ -16,7 +16,6 @@
     ~/.gitattributes: git/attributes
     ~/.gemrc: ruby/gemrc
     ~/.irbrc: ruby/irbrc
-    ~/.pryrc: ruby/pryrc
     ~/.rspec: ruby/rspec
     ~/.tmux.conf: other/tmux.conf
     ~/.rgignore: other/rgignore

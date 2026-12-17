@@ -1,9 +1,13 @@
-# Use Pry everywhere
-begin
-  require "rubygems"
-  require "pry"
-  Pry.start
-  exit
-rescue LoadError
-  nil
+IRB.conf[:USE_AUTOCOMPLETE] = false
+
+# Use Pry for a plain `irb` session only. Leave `rails console`, `binding.irb`,
+# the debug gem's `irb`, etc. on IRB so they keep their context and helpers.
+if File.basename($PROGRAM_NAME) == "irb"
+  begin
+    require "pry"
+    Pry.start
+    exit
+  rescue LoadError
+    nil
+  end
 end
